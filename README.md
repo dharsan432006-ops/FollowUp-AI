@@ -1,4 +1,3 @@
-
 # FollowUp AI
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -7,6 +6,8 @@
 [![Status](https://img.shields.io/badge/Status-Active%20Development-orange)]()
 
 > The CRM that remembers what you promised, so deals don't die because someone forgot to follow up.
+
+![FollowUp AI Dashboard](https://raw.githubusercontent.com/dharsan432006-ops/FollowUp-AI/3106124d6be355786b5566659b2024876c6b3850/Screenshot%202026-07-05%20203435.png)
 
 ---
 
@@ -48,6 +49,8 @@ That loop — not another dashboard — is the product.
 | **Lead scoring & pipeline views** | See what's actually hot, warm, or cold — without babysitting a status dropdown |
 | **Analytics & summaries** | A fast pulse on conversion, source quality, and deal health without digging through raw logs |
 
+![Pipeline and lead scoring view](https://raw.githubusercontent.com/dharsan432006-ops/FollowUp-AI/3106124d6be355786b5566659b2024876c6b3850/Screenshot%202026-07-05%20203515.png)
+
 ---
 
 ## Why this isn't just a prettier spreadsheet
@@ -63,6 +66,8 @@ Instead of stopping at storage, the system:
 
 The result feels less like a database you maintain, and more like an operating layer that maintains itself around you.
 
+![Promise extraction and follow-up recommendation](https://raw.githubusercontent.com/dharsan432006-ops/FollowUp-AI/3106124d6be355786b5566659b2024876c6b3850/Screenshot%202026-07-05%20203621.png)
+
 ---
 
 ## Tech stack
@@ -74,6 +79,8 @@ The result feels less like a database you maintain, and more like an operating l
 | Backend | Express, Node.js | Lightweight API layer for lead ops, analytics, and ingestion flows |
 | Intelligence | Lemma agents, workflows, and functions | AI as a reasoning layer — not a chat widget bolted onto a form |
 | Data model | Lemma datastores, structured CRM records | Built around real relationships between leads, promises, tasks, and activity — not flat rows |
+
+![Analytics and pipeline health view](https://raw.githubusercontent.com/dharsan432006-ops/FollowUp-AI/3106124d6be355786b5566659b2024876c6b3850/Screenshot%202026-07-05%20203638.png)
 
 ---
 
@@ -103,6 +110,8 @@ cd backend
 npm install
 npm run dev
 ```
+
+![Reply drafting in action](https://raw.githubusercontent.com/dharsan432006-ops/FollowUp-AI/3106124d6be355786b5566659b2024876c6b3850/Screenshot%202026-07-05%20203652%20-%20Copy.png)
 
 ---
 
