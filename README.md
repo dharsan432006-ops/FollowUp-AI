@@ -1,4 +1,4 @@
-# FollowUp-AI
+
 # FollowUp AI
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
