@@ -1,0 +1,12 @@
+{
+  "name": "find-due-promises",
+  "description": "Finds all unfulfilled promises that are due today or overdue.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

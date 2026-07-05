@@ -1,0 +1,58 @@
+{
+  "name": "promise-due-reminder",
+  "description": "Daily scheduled workflow — creates notifications for promises due today.",
+  "start": { "type": "MANUAL" },
+  "nodes": [
+    {
+      "id": "find_due_promises",
+      "type": "FUNCTION",
+      "label": "Find due promises",
+      "config": {
+        "function_name": "find-due-promises",
+        "input_mapping": {}
+      }
+    },
+    {
+      "id": "check_count",
+      "type": "DECISION",
+      "label": "Any due?",
+      "config": {
+        "rules": [
+          { "condition": "find_due_promises.count > `0`", "next_node_id": "loop_promises" }
+        ]
+      }
+    },
+    {
+      "id": "loop_promises",
+      "type": "LOOP",
+      "label": "Each promise",
+      "config": {
+        "items_path": "find_due_promises.promises",
+        "item_var_name": "promise",
+        "child_node_id": "create_reminder"
+      }
+    },
+    {
+      "id": "create_reminder",
+      "type": "FUNCTION",
+      "label": "Create reminder",
+      "config": {
+        "function_name": "create-promise-reminder",
+        "input_mapping": {
+          "promise_id": { "type": "expression", "value": "loop.promise.id" },
+          "lead_id": { "type": "expression", "value": "loop.promise.lead_id" },
+          "promise_text": { "type": "expression", "value": "loop.promise.text" },
+          "due_date": { "type": "expression", "value": "loop.promise.due_date" },
+          "owner_user_id": { "type": "expression", "value": "loop.promise.owner_user_id" }
+        }
+      }
+    },
+    { "id": "end", "type": "END", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "find_due_promises", "target": "check_count" },
+    { "id": "e2", "source": "check_count", "target": "end", "label": "no due promises (default)" },
+    { "id": "e3", "source": "loop_promises", "target": "end" },
+    { "id": "e4", "source": "create_reminder", "target": "loop_promises" }
+  ]
+}

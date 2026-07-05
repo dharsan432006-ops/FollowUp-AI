@@ -1,0 +1,12 @@
+{
+  "name": "log-stage-activity",
+  "description": "Creates an activity entry logging a lead's stage change.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.record.write"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.record.read"] }
+    ]
+  }
+}

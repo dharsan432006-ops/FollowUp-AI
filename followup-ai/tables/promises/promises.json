@@ -1,0 +1,14 @@
+{
+  "name": "promises",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "lead_id", "type": "UUID", "required": true, "foreign_key": { "references": "leads.id", "on_delete": "CASCADE" } },
+    { "name": "made_by", "type": "ENUM", "required": true, "options": ["me", "them"] },
+    { "name": "text", "type": "TEXT", "required": true },
+    { "name": "due_date", "type": "DATE" },
+    { "name": "fulfilled", "type": "BOOLEAN", "default": false },
+    { "name": "source_activity_id", "type": "UUID", "foreign_key": { "references": "activities.id" } }
+  ],
+  "config": {}
+}

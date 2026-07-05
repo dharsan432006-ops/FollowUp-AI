@@ -1,0 +1,11 @@
+{
+  "name": "check-lead-activity",
+  "description": "Checks if a lead has had any activity (incoming messages) since a given timestamp.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

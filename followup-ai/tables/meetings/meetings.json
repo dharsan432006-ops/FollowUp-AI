@@ -1,0 +1,11 @@
+{
+  "name": "meetings",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "lead_id", "type": "UUID", "required": true, "foreign_key": { "references": "leads.id", "on_delete": "CASCADE" } },
+    { "name": "occurred_at", "type": "DATETIME", "required": true },
+    { "name": "raw_notes", "type": "TEXT" }
+  ],
+  "config": {}
+}

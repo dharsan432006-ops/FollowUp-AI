@@ -1,0 +1,23 @@
+{
+  "name": "next-action",
+  "description": "Recommends the single best next action for a lead based on conversation history, stage, and open promises.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "next_action": { "type": "string", "description": "Specific, actionable next step — not generic 'follow up'" },
+      "urgency": { "type": "string", "enum": ["high", "medium", "low"] },
+      "reason": { "type": "string", "description": "Why this action is recommended" }
+    },
+    "required": ["next_action", "urgency", "reason"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "stage-change-log-trigger",
+  "schedule_type": "DATASTORE",
+  "config": { "table_name": "leads", "operations": ["UPDATE"] },
+  "workflow_name": "stage-change-log",
+  "is_active": true
+}

@@ -1,0 +1,49 @@
+{
+  "name": "stage-change-log",
+  "description": "When a lead's stage changes, log an activity to the timeline.",
+  "start": { "type": "MANUAL" },
+  "nodes": [
+    {
+      "id": "get_old_stage",
+      "type": "FUNCTION",
+      "label": "Get previous stage",
+      "config": {
+        "function_name": "get-previous-stage",
+        "input_mapping": {
+          "lead_id": { "type": "expression", "value": "start.metadata.record_id" },
+          "new_stage": { "type": "expression", "value": "start.payload.stage" }
+        }
+      }
+    },
+    {
+      "id": "check_stage_changed",
+      "type": "DECISION",
+      "label": "Stage changed?",
+      "config": {
+        "rules": [
+          { "condition": "get_old_stage.stage_changed == `true`", "next_node_id": "log_activity" }
+        ]
+      }
+    },
+    {
+      "id": "log_activity",
+      "type": "FUNCTION",
+      "label": "Log stage change",
+      "config": {
+        "function_name": "log-stage-activity",
+        "input_mapping": {
+          "lead_id": { "type": "expression", "value": "start.metadata.record_id" },
+          "old_stage": { "type": "expression", "value": "get_old_stage.old_stage" },
+          "new_stage": { "type": "expression", "value": "get_old_stage.new_stage" },
+          "user_id": { "type": "expression", "value": "start.metadata.user_id", "optional": true }
+        }
+      }
+    },
+    { "id": "end", "type": "END", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "get_old_stage", "target": "check_stage_changed" },
+    { "id": "e2", "source": "check_stage_changed", "target": "end", "label": "no change (default)" },
+    { "id": "e3", "source": "log_activity", "target": "end" }
+  ]
+}

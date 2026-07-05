@@ -1,0 +1,14 @@
+{
+  "name": "contacts",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "org_id", "type": "UUID", "required": true, "foreign_key": { "references": "organizations.id" } },
+    { "name": "name", "type": "TEXT", "required": true, "max_length": 240 },
+    { "name": "phone", "type": "TEXT", "max_length": 60 },
+    { "name": "email", "type": "TEXT", "max_length": 320 },
+    { "name": "business_name", "type": "TEXT", "max_length": 240 },
+    { "name": "source", "type": "ENUM", "options": ["scraped", "referral", "inbound", "cold_outreach", "other"] }
+  ],
+  "config": {}
+}

@@ -1,0 +1,11 @@
+{
+  "name": "tags",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "org_id", "type": "UUID", "required": true, "foreign_key": { "references": "organizations.id" } },
+    { "name": "name", "type": "TEXT", "required": true, "max_length": 60 },
+    { "name": "color", "type": "TEXT", "max_length": 7 }
+  ],
+  "config": {}
+}

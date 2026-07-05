@@ -1,0 +1,31 @@
+{
+  "name": "meeting-parser",
+  "description": "Converts meeting notes or transcripts into structured action items with owners and suggested due dates.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "action_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "owner": { "type": "string", "enum": ["me", "them"] },
+            "due_date": { "type": "string", "format": "date", "description": "ISO date YYYY-MM-DD or null" }
+          },
+          "required": ["text", "owner"]
+        }
+      }
+    },
+    "required": ["action_items"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "tasks", "permission_ids": ["datastore.record.write"] },
+      { "resource_type": "datastore_table", "resource_name": "meetings", "permission_ids": ["datastore.record.read"] }
+    ]
+  }
+}

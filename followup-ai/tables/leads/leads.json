@@ -1,0 +1,20 @@
+{
+  "name": "leads",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "org_id", "type": "UUID", "required": true, "foreign_key": { "references": "organizations.id" } },
+    { "name": "contact_id", "type": "UUID", "required": true, "foreign_key": { "references": "contacts.id" } },
+    { "name": "owner_user_id", "type": "UUID", "required": true, "foreign_key": { "references": "users.id" } },
+    { "name": "stage", "type": "ENUM", "required": true, "default": "new", "options": ["new", "contacted", "interested", "negotiating", "won", "lost"] },
+    { "name": "score_label", "type": "ENUM", "options": ["hot", "warm", "cold"] },
+    { "name": "score_value", "type": "INTEGER" },
+    { "name": "deal_value", "type": "FLOAT" },
+    { "name": "loss_reason", "type": "TEXT" },
+    { "name": "last_contacted_at", "type": "DATETIME" },
+    { "name": "is_ghosted", "type": "BOOLEAN", "default": false },
+    { "name": "ai_summary", "type": "TEXT" },
+    { "name": "ai_summary_updated_at", "type": "DATETIME" }
+  ],
+  "config": {}
+}

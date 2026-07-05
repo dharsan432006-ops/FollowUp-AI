@@ -1,0 +1,35 @@
+{
+  "name": "priority-ranker",
+  "description": "Ranks leads by follow-up urgency — tells the user who to follow up with today and why.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "ranked_leads": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "lead_id": { "type": "string" },
+            "lead_name": { "type": "string" },
+            "reason": { "type": "string" },
+            "priority": { "type": "string", "enum": ["high", "medium", "low"] }
+          },
+          "required": ["lead_id", "lead_name", "reason", "priority"]
+        }
+      }
+    },
+    "required": ["ranked_leads"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "contacts", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "followups", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

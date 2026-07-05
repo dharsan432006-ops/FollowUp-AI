@@ -1,0 +1,22 @@
+{
+  "name": "lead-scorer",
+  "description": "Computes lead score (Hot/Warm/Cold) based on recency, sentiment, and explicit interest signals.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "score_value": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Numeric score" },
+      "score_label": { "type": "string", "enum": ["hot", "warm", "cold"] },
+      "reason": { "type": "string", "description": "One-line explanation of the score" }
+    },
+    "required": ["score_value", "score_label", "reason"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.record.read", "datastore.record.write"] }
+    ]
+  }
+}

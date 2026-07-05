@@ -1,0 +1,11 @@
+{
+  "name": "get-previous-stage",
+  "description": "Gets a lead's previously recorded stage by reading the last stage-change activity.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "new-lead-nudge-trigger",
+  "schedule_type": "DATASTORE",
+  "config": { "table_name": "leads", "operations": ["INSERT"] },
+  "workflow_name": "new-lead-nudge",
+  "is_active": true
+}

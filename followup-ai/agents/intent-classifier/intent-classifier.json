@@ -1,0 +1,18 @@
+{
+  "name": "intent-classifier",
+  "description": "Classifies the intent of a single message — used for lead scoring and search enrichment.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "intent": {
+        "type": "string",
+        "enum": ["interested", "objection", "scheduling", "pricing_question", "ghosting", "complaint", "positive_signal", "neutral"]
+      }
+    },
+    "required": ["intent"]
+  },
+  "permissions": { "grants": [] }
+}

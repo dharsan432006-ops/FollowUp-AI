@@ -1,0 +1,12 @@
+{
+  "name": "users",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "org_id", "type": "UUID", "required": true, "foreign_key": { "references": "organizations.id" } },
+    { "name": "name", "type": "TEXT", "required": true, "max_length": 240 },
+    { "name": "email", "type": "TEXT", "required": true, "max_length": 320 },
+    { "name": "role", "type": "ENUM", "required": true, "options": ["admin", "member"] }
+  ],
+  "config": {}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "daily-ghosted-sweep",
+  "schedule_type": "TIME",
+  "config": { "cron": "0 6 * * *" },
+  "workflow_name": "ghosted-lead-sweep",
+  "is_active": true
+}

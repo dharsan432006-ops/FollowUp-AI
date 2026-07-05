@@ -1,0 +1,7 @@
+{
+  "name": "daily-digest",
+  "schedule_type": "TIME",
+  "config": { "cron": "0 7 * * *" },
+  "workflow_name": "daily-digest",
+  "is_active": true
+}

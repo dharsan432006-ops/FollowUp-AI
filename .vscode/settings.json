@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^npm --prefix followup-ai/apps/web run build$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

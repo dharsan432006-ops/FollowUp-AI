@@ -1,0 +1,31 @@
+{
+  "name": "promise-extractor",
+  "description": "Extracts commitments and promises from sales conversations — identifies who made the promise, what was promised, and any deadline.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "promises": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "made_by": { "type": "string", "enum": ["me", "them"] },
+            "text": { "type": "string" },
+            "due_date": { "type": "string", "format": "date", "description": "ISO date YYYY-MM-DD or null" }
+          },
+          "required": ["made_by", "text"]
+        }
+      }
+    },
+    "required": ["promises"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.record.write"] }
+    ]
+  }
+}

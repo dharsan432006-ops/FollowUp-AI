@@ -1,0 +1,11 @@
+{
+  "name": "send-digest-notification",
+  "description": "Creates in-app notifications from a compiled daily digest for each user.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "notifications", "permission_ids": ["datastore.record.write"] }
+    ]
+  }
+}

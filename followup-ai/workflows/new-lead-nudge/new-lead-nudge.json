@@ -1,0 +1,54 @@
+{
+  "name": "new-lead-nudge",
+  "description": "After a new lead is created, wait 3 days. If no incoming activity, create a follow-up reminder.",
+  "start": { "type": "MANUAL" },
+  "nodes": [
+    {
+      "id": "wait_3_days",
+      "type": "WAIT_UNTIL",
+      "label": "Wait 3 days",
+      "config": { "timeout_seconds": 259200 }
+    },
+    {
+      "id": "check_activity",
+      "type": "FUNCTION",
+      "label": "Check for replies",
+      "config": {
+        "function_name": "check-lead-activity",
+        "input_mapping": {
+          "lead_id": { "type": "expression", "value": "start.payload.id" },
+          "since_timestamp": { "type": "expression", "value": "start.metadata.event_occurred_at" }
+        }
+      }
+    },
+    {
+      "id": "is_ghosted_route",
+      "type": "DECISION",
+      "label": "Any reply?",
+      "config": {
+        "rules": [
+          { "condition": "check_activity.has_activity == `false`", "next_node_id": "create_nudge" }
+        ]
+      }
+    },
+    {
+      "id": "create_nudge",
+      "type": "FUNCTION",
+      "label": "Create nudge follow-up",
+      "config": {
+        "function_name": "create-followup",
+        "input_mapping": {
+          "lead_id": { "type": "expression", "value": "start.payload.id" },
+          "reason": { "type": "literal", "value": "No reply yet since you reached out — send a light nudge" }
+        }
+      }
+    },
+    { "id": "end", "type": "END", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "wait_3_days", "target": "check_activity" },
+    { "id": "e2", "source": "check_activity", "target": "is_ghosted_route" },
+    { "id": "e3", "source": "is_ghosted_route", "target": "end", "label": "has activity (default)" },
+    { "id": "e4", "source": "create_nudge", "target": "end" }
+  ]
+}

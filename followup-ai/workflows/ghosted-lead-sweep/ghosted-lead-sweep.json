@@ -1,0 +1,43 @@
+{
+  "name": "ghosted-lead-sweep",
+  "description": "Daily — checks all active leads for ghosting patterns, flags ghosted leads, and notifies owners.",
+  "start": { "type": "MANUAL" },
+  "nodes": [
+    {
+      "id": "compute_ghosted",
+      "type": "FUNCTION",
+      "label": "Compute ghosted leads",
+      "config": {
+        "function_name": "compute-ghosted",
+        "input_mapping": {}
+      }
+    },
+    {
+      "id": "check_ghosted",
+      "type": "DECISION",
+      "label": "Any ghosted?",
+      "config": {
+        "rules": [
+          { "condition": "compute_ghosted.ghosted_leads > `0`", "next_node_id": "notify_ghosted" }
+        ]
+      }
+    },
+    {
+      "id": "notify_ghosted",
+      "type": "FUNCTION",
+      "label": "Generate ghosted notifications",
+      "config": {
+        "function_name": "notify-ghosted-leads",
+        "input_mapping": {
+          "ghosted_leads": { "type": "expression", "value": "compute_ghosted.ghosted_leads" }
+        }
+      }
+    },
+    { "id": "end", "type": "END", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "compute_ghosted", "target": "check_ghosted" },
+    { "id": "e2", "source": "check_ghosted", "target": "end", "label": "no ghosted (default)" },
+    { "id": "e3", "source": "notify_ghosted", "target": "end" }
+  ]
+}

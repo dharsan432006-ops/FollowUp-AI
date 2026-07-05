@@ -1,0 +1,16 @@
+{
+  "name": "activities",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "lead_id", "type": "UUID", "required": true, "foreign_key": { "references": "leads.id", "on_delete": "CASCADE" } },
+    { "name": "type", "type": "ENUM", "required": true, "options": ["message", "note", "stage_change", "meeting", "task_created", "call_logged"] },
+    { "name": "direction", "type": "ENUM", "options": ["incoming", "outgoing"] },
+    { "name": "content", "type": "TEXT" },
+    { "name": "sentiment", "type": "ENUM", "options": ["positive", "neutral", "negative"] },
+    { "name": "intent", "type": "TEXT", "max_length": 60 },
+    { "name": "occurred_at", "type": "DATETIME", "required": true },
+    { "name": "created_by_user_id", "type": "UUID", "foreign_key": { "references": "users.id" } }
+  ],
+  "config": {}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "draft-reply",
+  "description": "Drafts contextual follow-up messages in the same tone as the user's previous messages.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "draft": { "type": "string", "description": "The drafted follow-up message" }
+    },
+    "required": ["draft"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

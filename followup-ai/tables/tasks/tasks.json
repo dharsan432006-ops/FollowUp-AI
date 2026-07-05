@@ -1,0 +1,14 @@
+{
+  "name": "tasks",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "org_id", "type": "UUID", "required": true, "foreign_key": { "references": "organizations.id" } },
+    { "name": "lead_id", "type": "UUID", "foreign_key": { "references": "leads.id", "on_delete": "SET_NULL" } },
+    { "name": "title", "type": "TEXT", "required": true },
+    { "name": "owner_user_id", "type": "UUID", "required": true, "foreign_key": { "references": "users.id" } },
+    { "name": "due_date", "type": "DATE" },
+    { "name": "status", "type": "ENUM", "required": true, "default": "todo", "options": ["todo", "done"] }
+  ],
+  "config": {}
+}

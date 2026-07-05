@@ -1,0 +1,9 @@
+{
+  "name": "organizations",
+  "enable_rls": false,
+  "visibility": "POD",
+  "columns": [
+    { "name": "name", "type": "TEXT", "required": true, "max_length": 240 }
+  ],
+  "config": {}
+}

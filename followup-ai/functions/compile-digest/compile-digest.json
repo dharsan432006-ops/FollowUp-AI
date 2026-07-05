@@ -1,0 +1,13 @@
+{
+  "name": "compile-digest",
+  "description": "Compiles today's digest data: pending follow-ups, overdue promises, and newly ghosted leads.",
+  "type": "API",
+  "code": {"$file": "code.py"},
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "followups", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.record.read"] }
+    ]
+  }
+}

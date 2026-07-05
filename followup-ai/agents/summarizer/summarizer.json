@@ -1,0 +1,23 @@
+{
+  "name": "summarizer",
+  "description": "Summarizes sales conversations for a CRM — extracts status, sentiment, and stage suggestion from conversation history.",
+  "instruction": { "$file": "instruction.md" },
+  "toolsets": [],
+  "visibility": "POD",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": { "type": "string", "description": "2-3 sentence summary covering current status, what the lead wants, and what's been promised" },
+      "sentiment": { "type": "string", "enum": ["positive", "neutral", "negative"] },
+      "stage_suggestion": { "type": "string", "description": "Suggested pipeline stage or null" }
+    },
+    "required": ["summary", "sentiment"]
+  },
+  "permissions": {
+    "grants": [
+      { "resource_type": "datastore_table", "resource_name": "activities", "permission_ids": ["datastore.table.read", "datastore.record.read"] },
+      { "resource_type": "datastore_table", "resource_name": "leads", "permission_ids": ["datastore.record.read", "datastore.record.write"] },
+      { "resource_type": "datastore_table", "resource_name": "promises", "permission_ids": ["datastore.table.read", "datastore.record.read"] }
+    ]
+  }
+}

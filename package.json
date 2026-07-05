@@ -1,0 +1,9 @@
+{
+  "name": "gappy",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix followup-ai/apps/web run dev",
+    "build": "npm --prefix followup-ai/apps/web run build",
+    "preview": "npm --prefix followup-ai/apps/web run preview"
+  }
+}

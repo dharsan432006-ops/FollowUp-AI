@@ -1,0 +1,7 @@
+{
+  "name": "daily-promise-reminder",
+  "schedule_type": "TIME",
+  "config": { "cron": "0 8 * * *" },
+  "workflow_name": "promise-due-reminder",
+  "is_active": true
+}

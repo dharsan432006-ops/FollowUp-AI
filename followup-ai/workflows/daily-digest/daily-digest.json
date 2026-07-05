@@ -1,0 +1,56 @@
+{
+  "name": "daily-digest",
+  "description": "Daily scheduled workflow — compiles follow-ups, overdue promises, and ghosted leads into a digest notification for each user.",
+  "start": { "type": "MANUAL" },
+  "nodes": [
+    {
+      "id": "compile_digest",
+      "type": "FUNCTION",
+      "label": "Compile daily digest",
+      "config": {
+        "function_name": "compile-digest",
+        "input_mapping": {}
+      }
+    },
+    {
+      "id": "check_digest",
+      "type": "DECISION",
+      "label": "Any users with items?",
+      "config": {
+        "rules": [
+          { "condition": "compile_digest.total_users > `0`", "next_node_id": "loop_digests" }
+        ]
+      }
+    },
+    {
+      "id": "loop_digests",
+      "type": "LOOP",
+      "label": "Each user digest",
+      "config": {
+        "items_path": "compile_digest.digests",
+        "item_var_name": "user_digest",
+        "child_node_id": "send_notifications"
+      }
+    },
+    {
+      "id": "send_notifications",
+      "type": "FUNCTION",
+      "label": "Send digest notifications",
+      "config": {
+        "function_name": "send-digest-notification",
+        "input_mapping": {
+          "user_id": { "type": "expression", "value": "loop.user_digest.user_id" },
+          "items": { "type": "expression", "value": "loop.user_digest.items" },
+          "item_count": { "type": "expression", "value": "loop.user_digest.item_count" }
+        }
+      }
+    },
+    { "id": "end", "type": "END", "label": "Done" }
+  ],
+  "edges": [
+    { "id": "e1", "source": "compile_digest", "target": "check_digest" },
+    { "id": "e2", "source": "check_digest", "target": "end", "label": "no digest items (default)" },
+    { "id": "e3", "source": "loop_digests", "target": "end" },
+    { "id": "e4", "source": "send_notifications", "target": "loop_digests" }
+  ]
+}
