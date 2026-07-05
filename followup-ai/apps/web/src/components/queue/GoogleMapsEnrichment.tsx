@@ -10,11 +10,11 @@ import type { GoogleMapsData } from '../../lib/types'
 const STORAGE_KEY = 'google_maps_api_key'
 
 const mockPlaces: Record<string, GoogleMapsData & { businessName: string }> = {
-  "mike's downtown gym": { rating: 4.2, review_count: 87, category: 'Gym', address: '123 Main St, Downtown, NY', businessName: "Mike's Downtown Gym" },
-  'brew & bean cafe': { rating: 4.5, review_count: 210, category: 'Cafe', address: '456 Oak Ave, Midtown, NY', businessName: 'Brew & Bean Cafe' },
-  'elite skin clinic': { rating: 4.7, review_count: 340, category: 'Medical Clinic', address: '789 Health Blvd, Uptown, NY', businessName: 'Elite Skin Clinic' },
-  'hair & now salon': { rating: 3.8, review_count: 56, category: 'Beauty Salon', address: '321 Style Lane, Brooklyn, NY', businessName: 'Hair & Now Salon' },
-  'baker & sons construction': { rating: 4.1, review_count: 124, category: 'Construction Company', address: '555 Builders Ave, Queens, NY', businessName: 'Baker & Sons Construction' },
+  "mike's downtown gym": { rating: 4.2, review_count: 87, category: 'Gym', address: '123 Main St, Downtown, NY', businessName: "Mike's Downtown Gym", business_status: undefined, place_id: undefined },
+  'brew & bean cafe': { rating: 4.5, review_count: 210, category: 'Cafe', address: '456 Oak Ave, Midtown, NY', businessName: 'Brew & Bean Cafe', business_status: undefined, place_id: undefined },
+  'elite skin clinic': { rating: 4.7, review_count: 340, category: 'Medical Clinic', address: '789 Health Blvd, Uptown, NY', businessName: 'Elite Skin Clinic', business_status: undefined, place_id: undefined },
+  'hair & now salon': { rating: 3.8, review_count: 56, category: 'Beauty Salon', address: '321 Style Lane, Brooklyn, NY', businessName: 'Hair & Now Salon', business_status: undefined, place_id: undefined },
+  'baker & sons construction': { rating: 4.1, review_count: 124, category: 'Construction Company', address: '555 Builders Ave, Queens, NY', businessName: 'Baker & Sons Construction', business_status: undefined, place_id: undefined },
 }
 
 export function GoogleMapsEnrichment() {

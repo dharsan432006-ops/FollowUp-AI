@@ -10,11 +10,12 @@ export interface ChatMessage {
 }
 
 export interface GoogleMapsData {
-  rating?: number
+  rating?: number | null
   review_count?: number
   category?: string
   address?: string
-  business_status?: string
+  business_status?: string | null
+  place_id?: string
 }
 
 export interface Lead {

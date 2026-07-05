@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { AuthenticatedLayout } from './components/shared/Layout'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { Landing } from './pages/Landing'
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
+      <SpeedInsights />
     </ErrorBoundary>
   )
 }
